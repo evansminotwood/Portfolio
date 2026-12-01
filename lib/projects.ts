@@ -1,5 +1,5 @@
-import { FaCode, FaLaptopCode, FaMusic, FaMountain, FaCamera, FaEdit, FaGlobe, FaDna, FaIdCard, FaServer, FaCoins, FaMicrochip } from "react-icons/fa";
-import { SiReact, SiPython, SiJavascript, SiAwslambda, SiSoundcloud, SiNextdotjs, SiPostgresql, SiDocker, SiFastapi, SiPytorch, SiGooglechrome, SiGo, SiPrisma, SiHtml5, SiTailscale, SiCloudflare, SiNginxproxymanager, SiAdguard } from "react-icons/si";
+import { FaCode, FaLaptopCode, FaMusic, FaMountain, FaCamera, FaEdit, FaGlobe, FaDna, FaIdCard, FaServer, FaCoins, FaMicrochip, FaStar } from "react-icons/fa";
+import { SiReact, SiPython, SiJavascript, SiAwslambda, SiSoundcloud, SiNextdotjs, SiPostgresql, SiDocker, SiFastapi, SiPytorch, SiGooglechrome, SiGo, SiPrisma, SiHtml5, SiTailscale, SiCloudflare, SiNginxproxymanager, SiAdguard, SiNumpy, SiGithubactions } from "react-icons/si";
 
 export const projectsData = {
     shopcomp: {
@@ -352,59 +352,110 @@ export const projectsData = {
         id: "advent2025",
         categories: ["Software"],
         title: "Advent Of Code Solution Runner",
-        subtitle: "Automated Python Framework for Algorithmic Challenges",
-        description: "A custom-built Python framework for solving Advent of Code problems, featuring automatic input fetching, runtime analysis, and empirical Big-O complexity estimation.",
+        subtitle: "aoc: A Python CLI for Advent of Code",
+        description: "A Python command-line tool for Advent of Code that scaffolds solution files, downloads and caches puzzle input, times each part, submits answers, and estimates each solution's Big-O complexity from real runtimes.",
         icon: SiPython,
         gradient: "from-orange-500 via-red-500 to-rose-600",
-        tags: ["Python", "Algorithms", "Automation", "Performance Analysis"],
-        techIcons: [SiPython],
+        tags: ["Python", "CLI", "Algorithms", "Performance Analysis", "Testing"],
+        techIcons: [SiPython, SiNumpy, SiGithubactions],
         links: {
-            live: "https://github.com/evansminotwood/AOC-2025",
-            github: "https://github.com/evansminotwood/Adevnt-Of-Code-Solution-Runner"
+            live: "https://github.com/evansminotwood/Advent-Of-Code",
+            github: "https://github.com/evansminotwood/Advent-Of-Code-Solution-Runner"
         },
-        date: "Dec 2025",
+        date: "Dec 2025 – Present",
         team: "Personal Project",
-        overview: "Built a comprehensive Python framework for tackling Advent of Code challenges with automated input management, solution execution, and performance profiling. The runner includes empirical complexity analysis to help understand algorithmic efficiency.",
-        problem: "Solving algorithmic puzzles requires managing inputs, testing multiple solution parts, measuring performance, and understanding time complexity. Doing this manually for each problem is tedious and error-prone, slowing down the learning process.",
-        solution: "Developed an automated runner that handles the entire workflow: fetches inputs via session authentication, executes solutions with precise timing, estimates Big-O complexity empirically by running on scaled data subsets, and provides formatted output with performance metrics.",
+        overview: "aoc is a command-line tool I built for Advent of Code. It scaffolds a solution file for each day, downloads and caches the puzzle input, runs and times each part, submits answers, and estimates the Big-O complexity of each solution by timing it on growing slices of the input. It installs as a dev dependency of a solutions repo through uv, which is how my own Advent of Code solutions are run.",
+        problem: "Solving Advent of Code day after day means repeating the same chores: creating files, downloading input, running each part, timing it, and pasting answers into the site. Submitting carelessly also runs into the site's rules: it asks automated tools to identify themselves, not to re-download input, and makes you wait after a wrong answer.",
+        solution: "I packaged the whole workflow into a single aoc command. New days are scaffolded from a template, inputs are fetched once and cached, each part is timed and run through an empirical complexity analysis, and answers can be submitted straight from the terminal. Submissions are logged and rate limits are honored, so the tool never resends a guess or submits during a cooldown.",
         features: [
             {
-                title: "Automatic Input Management",
-                description: "Fetches and caches problem inputs using AOC session authentication. Inputs are stored locally and reused, eliminating manual downloads and ensuring consistent test data."
+                title: "Scaffold, Fetch, and Run",
+                description: "aoc new creates a day's solution file from a template, inputs are downloaded once and cached, and aoc run handles the latest day, a specific day, or every day of a year."
             },
             {
-                title: "Empirical Complexity Analysis",
-                description: "Estimates algorithmic complexity by running solutions on scaled subsets (25%, 50%, 100%) of input data and analyzing runtime growth patterns. Provides Big-O classifications from O(1) to O(n!)."
+                title: "Empirical Big-O Estimates",
+                description: "Each part is timed on 12.5%, 25%, 50%, and 100% of the input, cut on whole lines or without splitting numbers and words, and the closest of O(1) through O(n³) is reported along with the fitted exponent."
             },
             {
-                title: "Flexible Execution Modes",
-                description: "Run individual days, the latest solution, or all implemented days for a year. Supports multiple years and automatically detects available solutions."
+                title: "Answer Submission",
+                description: "--submit sends an answer after confirmation. Every guess is logged with its result, so the same wrong answer or an already-solved part is never sent again."
             },
             {
-                title: "Performance Profiling",
-                description: "High-precision timing with formatted output showing at least 3 significant figures. Helps identify optimization opportunities and track performance improvements."
+                title: "Polite to the AoC Servers",
+                description: "Requests carry a User-Agent identifying the tool and a contact email, inputs are never re-downloaded, and after a wrong answer the tool waits out Advent of Code's timer before submitting anything for any day."
+            },
+            {
+                title: "Secure Configuration",
+                description: "aoc configure saves the session cookie and contact email to a user-only file under ~/.config, outside any repo, with environment variables or a local .env able to override it."
             }
         ],
         technicalHighlights: [
-            "Empirical Big-O estimation using logarithmic regression on scaled runtime data",
-            "Modular architecture supporting multiple years and extensible solution structure",
-            "Environment-based configuration for secure session management",
-            "Dynamic module loading with automatic solution detection",
-            "NumPy-powered complexity analysis with polynomial fitting"
+            "Packaged with hatchling and installed as the aoc command, added to a solutions repo as a uv dev dependency",
+            "Complexity fitting with NumPy: a log-log fit gives the growth exponent, and each candidate model is scored by the variance of log(time / f(n))",
+            "Fast solutions are re-run for about 0.2 seconds at each input size and the fastest run is kept, for stable timings",
+            "Guess log per day and a global cooldown file enforce Advent of Code's submission rules",
+            "pytest suite covering the CLI, submission, input scaling, and Big-O fitting, using a fake timer so the fitting tests are deterministic",
+            "GitHub Actions runs the tests on Python 3.10 and 3.13 for every push to main and every pull request"
         ],
-        technologies: ["Python", "NumPy", "Algorithms", "Performance Analysis", "Automation", "REST APIs"],
+        technologies: ["Python", "NumPy", "requests", "python-dotenv", "uv", "hatchling", "pytest", "GitHub Actions"],
         outcomes: [
-            "Built a reusable framework that streamlines algorithmic problem-solving workflows",
-            "Solved 5+ days of Advent of Code 2025 challenges (12 problems posted as of Saturday, December 20th) using the runner",
-            "Implemented empirical complexity estimation to better understand solution efficiency",
-            "Created a maintainable system for continued practice and learning"
+            "Turned a personal script into an installable CLI that any Advent of Code solutions repo can add as a dependency",
+            "Runs, times, and complexity-checks every solution in my Advent of Code repo, including per-year runtime and Big-O breakdowns",
+            "Handles answer submission while respecting Advent of Code's automation and rate-limit rules",
+            "Backed by an automated test suite running in CI across two Python versions"
         ],
         lessonsLearned: [
             "Good tooling amplifies learning by removing friction from the practice loop",
-            "Empirical analysis provides practical insights that complement theoretical Big-O knowledge",
-            "Building infrastructure early pays dividends across multiple problems",
-            "Well-structured automation makes it easier to return to projects after breaks"
+            "Empirical analysis provides practical insights that complement theoretical Big-O knowledge, but it is an estimate, not a proof",
+            "Timing-based code needs a fake timer in tests to stay deterministic",
+            "Tools that talk to someone else's servers should follow their rules by default, not as an option"
         ]
+    },
+    adventSolutions: {
+        id: "adventSolutions",
+        categories: ["Software"],
+        title: "Advent Of Code Solutions",
+        subtitle: "Every Year of Advent of Code, in Python",
+        description: "My Python solutions to Advent of Code, one folder per year, each one run, timed, and complexity-checked with my own solution runner.",
+        icon: FaStar,
+        gradient: "from-green-600 via-emerald-600 to-red-600",
+        tags: ["Python", "Algorithms", "Problem Solving", "uv"],
+        techIcons: [SiPython],
+        links: {
+            live: null,
+            github: "https://github.com/evansminotwood/Advent-Of-Code"
+        },
+        date: "Dec 2025 – Present",
+        team: "Personal Project",
+        overview: "A single repository holding my solutions to Advent of Code across years, organized one folder per year. Every solution is run, timed, and complexity-checked with aoc-runner, the CLI I built for this, and each year gets a breakdown of the runtime and empirical Big-O of every solution.",
+        problem: "Advent of Code publishes a new two-part puzzle every day in December, and solutions from different years tend to end up scattered across separate repos with no consistent way to run them or compare their performance.",
+        solution: "I consolidated my solutions into one repo with a consistent layout: each year has a solutions folder where every day exposes part1 and part2 functions. The repo pulls in my Advent of Code Solution Runner as a dev dependency through uv, so any day of any year can be run, timed, and analyzed with a single command.",
+        features: [
+            {
+                title: "One Repo for Every Year",
+                description: "Solutions live in one folder per year, starting with 2025 and continuing into 2026, with a progress table in the README tracking which parts are solved."
+            },
+            {
+                title: "Consistent Solution Layout",
+                description: "Every day is a dayNN.py file exposing part1(data) and part2(data), so the runner can discover and execute any solution the same way."
+            },
+            {
+                title: "Per-Year Performance Breakdowns",
+                description: "Each year has a breakdown listing the runtime and empirical Big-O of every part, generated from real runs with the solution runner."
+            },
+            {
+                title: "Inputs Kept Out of the Repo",
+                description: "Advent of Code asks that puzzle inputs not be shared, so inputs are git-ignored and downloaded automatically by the runner on first run."
+            }
+        ],
+        technicalHighlights: [
+            "Python 3.13 project managed with uv",
+            "aoc-runner pulled in as a dev dependency straight from its Git repository",
+            "Commands to run the latest day, a specific day, or every day of a year, and to scaffold a new day",
+            "Session cookie stored outside the repo through the runner's configure command",
+            "Runtime and fitted Big-O exponent recorded for every part in per-year breakdowns"
+        ],
+        technologies: ["Python", "uv", "Algorithms", "Performance Analysis"]
     },
     deadheadsShortcut: {
         id: "deadheadsShortcut",
@@ -774,6 +825,7 @@ export const projects = [
     projectsData.notitia,
     projectsData.geflipdesk,
     projectsData.advent2025,
+    projectsData.adventSolutions,
     projectsData.deadheadsShortcut,
     projectsData.mtwash
 ];
