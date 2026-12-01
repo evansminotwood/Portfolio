@@ -7,6 +7,7 @@ import { FaArrowLeft, FaArrowRight, FaGithub, FaExternalLinkAlt, FaCalendarAlt, 
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
+import { ModelViewer } from "@/components/ui/model-viewer";
 
 interface ProjectDetailProps {
     project: {
@@ -18,6 +19,7 @@ interface ProjectDetailProps {
         date: string;
         team?: string;
         coverImage?: string;
+        model?: string;
         overview: string;
         problem: string;
         solution: string;
@@ -159,8 +161,20 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                     </div>
                 </Card>
 
+                {/* Interactive 3D Model (replaces the cover image; the cover is its loading poster) */}
+                {project.model && (
+                    <div className="mb-8">
+                        <div className="rounded-lg overflow-hidden bg-muted/30 ring-1 ring-white/10">
+                            <ModelViewer src={project.model} poster={project.coverImage} alt={`Interactive 3D model of ${project.title}`} />
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-2 text-center italic">
+                            Drag to rotate, scroll or pinch to zoom
+                        </p>
+                    </div>
+                )}
+
                 {/* Cover Image (if exists) */}
-                {project.coverImage && (
+                {project.coverImage && !project.model && (
                     <div
                         className="mb-8 cursor-zoom-in hover:opacity-90 transition-opacity rounded-lg overflow-hidden"
                         onClick={() => setZoomedImage(project.coverImage || null)}

@@ -1,5 +1,5 @@
 import { FaCode, FaLaptopCode, FaMusic, FaMountain, FaCamera, FaEdit, FaGlobe, FaDna, FaIdCard, FaServer, FaCoins, FaMicrochip, FaStar } from "react-icons/fa";
-import { SiReact, SiPython, SiJavascript, SiAwslambda, SiSoundcloud, SiNextdotjs, SiPostgresql, SiDocker, SiFastapi, SiPytorch, SiGooglechrome, SiGo, SiPrisma, SiHtml5, SiTailscale, SiCloudflare, SiNginxproxymanager, SiAdguard, SiNumpy, SiGithubactions } from "react-icons/si";
+import { SiReact, SiPython, SiJavascript, SiAwslambda, SiSoundcloud, SiNextdotjs, SiPostgresql, SiDocker, SiFastapi, SiPytorch, SiGooglechrome, SiGo, SiPrisma, SiHtml5, SiTailscale, SiCloudflare, SiNginxproxymanager, SiAdguard, SiNumpy, SiGithubactions, SiKicad } from "react-icons/si";
 
 export const projectsData = {
     shopcomp: {
@@ -668,27 +668,29 @@ export const projectsData = {
         categories: ["Hardware"],
         title: "PCB Business Card",
         subtitle: "Dual-NFC Printed Circuit Board Business Card",
-        description: "My first PCB design: a business card with two separate NFC tags. One opens my resume, the other opens evansminotwood.com.",
+        description: "My first PCB design, made in KiCad: a business card with two NFC tags, each backed by a QR code. One opens my resume, the other opens evansminotwood.com.",
         icon: FaIdCard,
         gradient: "from-green-700 via-emerald-600 to-yellow-500",
-        tags: ["PCB Design", "NFC", "Hardware", "Electronics"],
-        // TODO: add design tool icon once confirmed (e.g. SiKicad)
-        techIcons: [FaMicrochip],
-        // TODO: add GitHub link
+        tags: ["PCB Design", "KiCad", "NFC", "QR Codes", "Hardware"],
+        techIcons: [SiKicad, FaMicrochip],
         links: {
             live: null,
             github: null
         },
         date: "Nov 2026",
         team: "Personal Project",
-        overview: "My first printed circuit board design is a business card that is itself a PCB. It carries two separate NFC tags: tapping one with a phone opens my resume, and tapping the other opens evansminotwood.com. I assembled the board at WPI's IEEE workshop using their reflow oven.",
+        overview: "My first printed circuit board design, made in KiCad, is a business card that is itself a PCB. It carries two separate NFC tags: tapping one with a phone opens my resume, and tapping the other opens evansminotwood.com. Each tag sits inside its antenna next to a matching QR code labeled \"Tap or Scan\", so the card works with any phone camera too. I assembled the board at WPI's IEEE workshop using their reflow oven.",
         // TODO: review problem framing
-        problem: "A paper business card can only hold so much, and anyone who wants to see more has to type a URL by hand. I also wanted a first PCB project small enough to finish but complete enough to cover design through assembly.",
-        solution: "I designed a business-card-sized PCB with two independent NFC tags, each pointing to a different destination, so a single tap takes someone straight to my resume or my portfolio. The board was then assembled at WPI's IEEE workshop using a reflow oven.",
+        problem: "A paper business card can only hold so much, and anyone who wants to see more has to type a URL by hand. NFC removes that step, but not every phone reads NFC tags. I also wanted a first PCB project small enough to finish but complete enough to cover design through assembly.",
+        solution: "I designed a business-card-sized PCB in KiCad with two independent NFC tags, each pointing to a different destination, so a single tap takes someone straight to my resume or my portfolio. A QR code printed inside each antenna links to the same place, so anyone can scan instead of tap. The board was then assembled at WPI's IEEE workshop using a reflow oven.",
         features: [
             {
                 title: "Two Independent NFC Tags",
                 description: "Two separate NFC tags on one card: one opens my resume and the other opens evansminotwood.com."
+            },
+            {
+                title: "QR Code Fallback",
+                description: "Each tag has a matching QR code printed inside its antenna, labeled \"Tap or Scan\", so phones without NFC can open the same links with the camera."
             },
             {
                 title: "Business Card Form Factor",
@@ -700,18 +702,22 @@ export const projectsData = {
             }
         ],
         technicalHighlights: [
-            "First PCB I designed",
+            "My first PCB, designed in KiCad",
             "Two separate NFC tags on a single board, each linked to a different URL",
+            "QR codes printed inside each NFC antenna as a camera-based fallback",
             "Reflow soldering at WPI's IEEE workshop"
         ],
-        // TODO: add design tool (e.g. KiCad) and NFC chip/antenna details
-        technologies: ["PCB Design", "NFC", "Reflow Soldering"],
+        // TODO: add NFC chip/antenna details
+        technologies: ["KiCad", "PCB Design", "NFC", "QR Codes", "Reflow Soldering"],
         // TODO: add outcomes and lessonsLearned
-        // TODO: drop photos/renders in public/projects/ then uncomment:
-        // coverImage: "/projects/pcbcard-cover.png",
-        // media: [
-        //     { type: "image" as const, src: "/projects/pcbcard-render.png", alt: "PCB business card render", caption: "TODO caption" },
-        // ],
+        coverImage: "/projects/pcbcard-back-3d.png",
+        model: "/projects/pcbcard.glb",
+        media: [
+            { type: "image" as const, src: "/projects/pcbcard-back.png", alt: "Back of the PCB business card with two NFC antennas and QR codes", caption: "The NFC side: resume and portfolio tags, each with a QR code to tap or scan" },
+            { type: "image" as const, src: "/projects/pcbcard-front.png", alt: "Front of the PCB business card with name and arc diagram", caption: "The front of the card" },
+            { type: "image" as const, src: "/projects/pcbcard-back-angle.png", alt: "Angled 3D render of the NFC side", caption: "3D render of the NFC side" },
+            { type: "image" as const, src: "/projects/pcbcard-front-3d.png", alt: "Angled 3D render of the front", caption: "3D render of the front" },
+        ],
     },
     notitia: {
         id: "notitia",
